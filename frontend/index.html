@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SocialSpark — Mini Social Media Platform</title>
+    <meta
+      name="description"
+      content="SocialSpark is a mini social media platform where you can share posts, follow users, like content, and connect with others."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen active">
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-icon">✦</div>
+          <h1 class="brand-name">SocialSpark</h1>
+          <p class="brand-tagline">Connect. Share. Inspire.</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button id="login-tab" class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+            <button id="register-tab" class="auth-tab" onclick="switchTab('register')">Sign Up</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input
+                type="email"
+                id="login-email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+              <span>Sign In</span>
+            </button>
+            <div id="login-error" class="form-error"></div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="reg-username">Username</label>
+              <input
+                type="text"
+                id="reg-username"
+                placeholder="cooluser123"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <input
+                type="email"
+                id="reg-email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input
+                type="password"
+                id="reg-password"
+                placeholder="Min. 6 characters"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+              <span>Create Account</span>
+            </button>
+            <div id="register-error" class="form-error"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app-screen" class="screen">
+      <!-- Navbar -->
+      <nav class="navbar" id="main-navbar">
+        <div class="nav-brand" onclick="showView('feed')">
+          <span class="brand-icon-sm">✦</span>
+          <span class="brand-name-sm">SocialSpark</span>
+        </div>
+        <div class="nav-links">
+          <button class="nav-btn active" id="nav-feed" onclick="showView('feed')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            Feed
+          </button>
+          <button class="nav-btn" id="nav-explore" onclick="showView('explore')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Explore
+          </button>
+          <button class="nav-btn" id="nav-profile" onclick="showView('profile')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" onclick="handleLogout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </nav>
+
+      <!-- Content Area -->
+      <main class="main-content">
+
+        <!-- FEED VIEW -->
+        <div id="view-feed" class="view active">
+          <div class="feed-layout">
+            <!-- Left: Create Post -->
+            <div class="feed-main">
+              <div class="create-post-card card">
+                <div class="create-post-header">
+                  <div class="avatar avatar-sm" id="feed-avatar"></div>
+                  <textarea
+                    id="post-content"
+                    class="post-textarea"
+                    placeholder="What's on your mind?"
+                    rows="3"
+                    maxlength="500"
+                  ></textarea>
+                </div>
+                <div class="create-post-footer">
+                  <span class="char-counter"><span id="char-count">0</span>/500</span>
+                  <button class="btn btn-primary btn-sm" id="create-post-btn" onclick="createPost()">
+                    Post
+                  </button>
+                </div>
+              </div>
+
+              <!-- Posts Feed -->
+              <div id="posts-container" class="posts-container">
+                <div class="loading-state">
+                  <div class="spinner"></div>
+                  <p>Loading posts...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Suggestions -->
+            <aside class="feed-sidebar">
+              <div class="card sidebar-card">
+                <h3 class="sidebar-title">Suggested Users</h3>
+                <div id="suggested-users" class="suggested-list">
+                  <div class="loading-state-sm">
+                    <div class="spinner spinner-sm"></div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- EXPLORE VIEW -->
+        <div id="view-explore" class="view">
+          <div class="view-header">
+            <h2 class="view-title">Explore Users</h2>
+            <p class="view-subtitle">Discover people to follow</p>
+          </div>
+          <div id="explore-users" class="explore-grid">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Loading users...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE VIEW (Own) -->
+        <div id="view-profile" class="view">
+          <div id="profile-content">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Loading profile...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- USER PROFILE VIEW (Other user) -->
+        <div id="view-user-profile" class="view">
+          <div id="user-profile-content">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Loading...</p>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Comment Modal -->
+    <div id="comment-modal" class="modal-overlay" onclick="closeCommentModal(event)">
+      <div class="modal-card" id="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Comments</h3>
+          <button class="modal-close" onclick="closeCommentModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="comments-list" class="comments-list">
+          <div class="loading-state-sm"><div class="spinner spinner-sm"></div></div>
+        </div>
+        <div class="comment-input-area" id="comment-input-area" style="display:none">
+          <input type="text" id="comment-input" placeholder="Write a comment..." maxlength="300" />
+          <button class="btn btn-primary btn-sm" onclick="submitComment()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
